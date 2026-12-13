@@ -1,11 +1,14 @@
 h1 {
   border-bottom: 1px solid #1a5276;
-  font-family: "Times New Roman", Times, serif;
   color: #2c3e50;
 }
 
+h2 {
+  color: #1a5276;
+}
+
 #map {
-  height: clamp(16rem, 50dvh, 28rem);
+  height: clamp(14rem, 42dvh, 28rem);
   width: 100%;
   border-radius: 1rem;
   box-shadow: 0 1rem 1rem rgba(0, 0, 0, 0.15);
@@ -25,12 +28,13 @@ h1 {
 
 .edu-container {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-sm);
 }
 
 .edu-logo {
-  width: clamp(3rem, 8vw, 5rem);
+  width: var(--logo-md);
   flex-shrink: 0;
   object-fit: contain;
 }
@@ -38,27 +42,24 @@ h1 {
 .edu-card {
   background: #fff;
   border-radius: var(--radius);
-  width: 100%;
+  flex: 1 1 16rem;
   min-width: 0;
-  padding: 0.8rem;
+  padding: var(--card-pad);
   box-shadow: var(--shadow);
 }
 
 .edu-header {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
   flex-wrap: wrap;
-  gap: 0.35rem 1rem;
-  margin-bottom: 0.25rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.55rem 1rem;
+  margin-bottom: 0.5rem;
 }
 
-.edu-header .date {
-  color: #555;
-}
-
-h2 {
-  color: #1a5276;
+.edu-header h2 {
+  flex: 1 1 12rem;
+  line-height: 1.25;
 }
 
 #logo-row {
@@ -70,18 +71,25 @@ h2 {
   flex-wrap: wrap;
 }
 
-#logo-row img {
-  width: clamp(2rem, 8vw, 3.25rem);
-}
-
 .map-logo {
-  width: clamp(3.5rem, 8vw, 6.5rem);
-  height: auto;
-  object-fit: contain;
+  display: grid;
+  place-items: center;
+  width: clamp(3.25rem, 7vw, 6.5rem);
+  aspect-ratio: 1;
+  padding: 0.55rem;
+  border: 1px solid #e2e8ee;
+  background: #fff;
   cursor: pointer;
   border-radius: 8px;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+.map-logo-image {
+  display: block;
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
 }
 
 .map-logo:hover {
@@ -89,13 +97,17 @@ h2 {
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
 }
 
-@media (max-width: 700px) {
-  .edu-container {
-    flex-direction: column;
-    align-items: stretch;
+.map-logo:focus-visible {
+  outline: 3px solid #78a9ca;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-logo {
+    transition: none;
   }
 
-  .edu-logo {
-    align-self: flex-start;
+  .map-logo:hover {
+    transform: none;
   }
 }

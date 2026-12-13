@@ -28,16 +28,17 @@ ul.navbar li a {
   align-items: center;
   height: 100%;
   padding-inline: 0.25rem;
-  font-size: clamp(0.7rem, 2vw, 1.25rem);
-  font-family: "Courier New", Courier, monospace;
-  font-style: oblique;
+  font-size: clamp(0.7rem, 0.55rem + 1vw, 1.15rem);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  letter-spacing: 0.035em;
   text-decoration: none;
   color: inherit;
 }
 
 ul.navbar li a .icon {
   width: auto;
-  height: clamp(2rem, 6vw, 2.75rem);
+  height: clamp(2.15rem, 68%, 3rem);
   object-fit: contain;
   display: block;
 }

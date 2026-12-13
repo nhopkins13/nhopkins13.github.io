@@ -1,3 +1,9 @@
+body {
+  background-image: url("../images/canvas-texture-background.jpeg");
+  background-repeat: repeat;
+  background-position: center top;
+}
+
 .page-intro {
   display: flex;
   flex-wrap: wrap;
@@ -7,12 +13,15 @@
 }
 
 .page-title {
-  height: clamp(5.5rem, 18dvh, 10rem);
+  height: clamp(5rem, 18vw, 12rem);
   width: auto;
+  max-width: min(100%, 28rem);
+  object-fit: contain;
 }
 
 .page-intro .intro {
   flex: 1 1 18rem;
+  min-width: 0;
 }
 
 .year-section {
@@ -33,6 +42,7 @@
 
 .painting-grid a {
   display: block;
+  max-width: 100%;
   border-radius: 10px;
   transition: transform 0.2s, box-shadow 0.2s;
   overflow: hidden;
@@ -43,8 +53,9 @@
 }
 
 .painting-grid img {
-  height: clamp(8rem, 26dvh, 16rem);
+  max-height: var(--thumb-h);
   width: auto;
+  max-width: 100%;
   object-fit: contain;
   display: block;
   border-radius: 6px;
@@ -72,7 +83,7 @@
 
 #lightbox-image {
   max-width: min(90vw, 70rem);
-  max-height: 80dvh;
+  max-height: min(80dvh, calc(100% - 4rem));
   width: auto;
   height: auto;
   object-fit: contain;
@@ -124,4 +135,15 @@
 
 .lightbox-arrow:hover::after {
   border-color: #ff6961;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .painting-grid a,
+  #lightbox-modal {
+    transition: none;
+  }
+
+  .painting-grid a:hover {
+    transform: none;
+  }
 }

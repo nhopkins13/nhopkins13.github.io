@@ -57,10 +57,18 @@ document.addEventListener("DOMContentLoaded", function () {
   if (logoRow) {
     const eduLogos = Array.from(document.querySelectorAll('.edu-logo'));
     eduLogos.forEach((sourceImg, index) => {
-      const thumb = document.createElement('img');
+      const thumb = document.createElement('button');
+      thumb.type = 'button';
       thumb.className = 'map-logo';
-      thumb.src = sourceImg.src;
-      thumb.alt = sourceImg.alt || (universities[index] && universities[index].name) || `logo-${index}`;
+      thumb.setAttribute('aria-label', `Show ${universities[index]?.name || sourceImg.alt || `location ${index + 1}`} on map`);
+      thumb.title = universities[index]?.name || sourceImg.alt;
+
+      const logo = document.createElement('img');
+      logo.className = 'map-logo-image';
+      logo.src = sourceImg.src;
+      logo.alt = '';
+      logo.setAttribute('aria-hidden', 'true');
+      thumb.appendChild(logo);
 
       thumb.addEventListener('click', () => {
         document.querySelectorAll('.map-logo').forEach(i => i.classList.remove('selected'));

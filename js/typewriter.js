@@ -79,4 +79,10 @@ function startTypewriter(message, textElementId = "typewriter-text", containerSe
     reserveContainerHeight();
     startTyping();
   });
+
+  let resizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(reserveContainerHeight, 150);
+  });
 }

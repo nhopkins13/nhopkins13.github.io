@@ -1,26 +1,20 @@
-h1 {
-  font-family: "Courier New", Courier, monospace;
-}
-
 .project {
   max-width: 100%;
-  padding: var(--space-sm) var(--space-md);
+  padding: var(--card-pad);
   background-color: #ffffff;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   overflow: hidden;
+  display: grid;
+  gap: 0.65rem;
 }
 
-.project .italics,
-.project .date {
-  margin: 0.25rem 0;
+.project .italics {
+  margin: 0;
 }
 
-.project img {
-  display: block;
-  max-height: clamp(10rem, 32dvh, 18rem);
-  width: auto;
-  object-fit: contain;
+.project .media-row img.vertical {
+  max-height: clamp(12rem, 42dvh, 22rem);
 }
 
 .project-link {

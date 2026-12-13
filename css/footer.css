@@ -4,17 +4,17 @@ footer {
   background-position: center;
   background-size: clamp(280px, 45vw, 500px);
   color: black;
-  font-family: Georgia, serif;
+  font-family: var(--font-body);
   width: 100%;
 }
 
 .container {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 22rem));
   justify-content: center;
   align-items: center;
-  gap: clamp(1.5rem, 5vw, 5rem);
-  padding: clamp(1.5rem, 5vw, 4rem);
+  gap: clamp(1.1rem, 2vw, 1.75rem);
+  padding: clamp(1.25rem, 5vw, 4rem);
   border-bottom: 2px solid rgba(139, 0, 0, 0.2);
 }
 
@@ -35,7 +35,7 @@ footer {
 
 .profile-pic img {
   display: block;
-  width: clamp(8rem, 22vw, 14rem);
+  width: clamp(7.5rem, 18vw, 14rem);
   aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;

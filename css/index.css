@@ -1,5 +1,7 @@
 :root {
   --name-color: rgb(223, 161, 62);
+  --name-color-on: rgb(79, 53, 20);
+  --name-color-off: rgb(255, 239, 208);
   --education-color-on: rgb(90, 5, 25);
   --experience-color-on: rgb(4, 36, 4);
   --paintings-color-on: rgb(58, 20, 66);
@@ -25,7 +27,7 @@
   justify-content: center;
   align-items: center;
   gap: var(--space-md);
-  min-height: calc(100dvh - var(--navbar-height));
+  min-height: calc(100svh - var(--navbar-height));
   width: 100%;
   padding: var(--space-lg) var(--page-pad-x);
   overflow: hidden;
@@ -44,12 +46,14 @@
   gap: 0.6rem;
   z-index: 1;
   position: relative;
+  width: min(100%, 56rem);
 }
 
 .pixel-name img {
-  height: clamp(4.5rem, 18cqi, 12rem);
+  height: clamp(3rem, 14cqi, 9.5rem);
   width: auto;
   max-width: 100%;
+  object-fit: contain;
 }
 
 #bg-name {
@@ -74,18 +78,20 @@
 
 .title {
   margin: 0;
-  font-family: "Times New Roman", Times, serif;
-  font-size: clamp(1.8rem, 11cqi, 9rem);
-  font-weight: bolder;
+  width: 100%;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 11cqi, 7.5rem);
+  font-weight: 700;
+  letter-spacing: 0.035em;
   line-height: 0.95;
   text-align: center;
-  white-space: nowrap;
 }
 
 .title a {
   color: inherit;
   text-decoration: none;
   display: inline-block;
+  max-width: 100%;
 }
 
 .description-container p a {
@@ -126,12 +132,11 @@ a:visited {
 
 .typewriter-container,
 .description-container {
-  width: 100%;
+  width: min(100%, 70ch);
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  box-sizing: border-box;
   position: relative;
   z-index: 1;
   text-align: center;
@@ -140,14 +145,14 @@ a:visited {
 .typewriter-container p,
 .description-container p {
   display: block;
-  width: min(70ch, 100%);
+  width: 100%;
   margin: 0 auto;
   padding: 0.75rem;
   border-radius: 0.75rem;
   border: 1px solid #000;
   color: #000;
-  font-family: "Times New Roman", Times, serif;
-  font-size: clamp(0.9rem, 0.8rem + 0.6vw, 1.05rem);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
   line-height: 1.5;
   overflow-wrap: break-word;
   text-align: center;
@@ -155,7 +160,8 @@ a:visited {
 
 .typewriter-container p {
   white-space: pre-wrap;
-  background: #fffdf6;
+  background-color: var(--name-color-off);
+  color: var(--name-color-on);
 }
 
 #education-description p {
@@ -182,10 +188,4 @@ a:visited {
   display: inline-block;
   vertical-align: middle;
   line-height: 1;
-}
-
-@container (max-width: 420px) {
-  .title {
-    font-size: clamp(1.6rem, 13cqi, 2.4rem);
-  }
 }
